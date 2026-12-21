@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Code2, Trophy, BarChart3, Zap, Terminal, Target, Sparkles } from "lucide-react";
 import anime from "animejs";
-import { getProblems } from "../api";
+import { getProblems, getStoredUser } from "../api";
 import FeatureCard from "../components/FeatureCard";
 import ProblemCard from "../components/ProblemCard";
 
@@ -138,7 +138,7 @@ export default function Home() {
 
           <div className="profile-mini glass-panel">
             <div className="big-avatar"><Code2 size={25}/></div>
-            <div><strong>{JSON.parse(localStorage.getItem("user") || "null")?.username || "Developer"}</strong><span>Beginner</span></div>
+            <div><strong>{getStoredUser()?.username || "Developer"}</strong><span>Beginner</span></div>
             <div className="mini-stat"><b>12</b><span>Solved</span></div>
             <div className="mini-stat"><b>48</b><span>Submissions</span></div>
             <div className="mini-stat"><b>5</b><span>Day Streak</span></div>

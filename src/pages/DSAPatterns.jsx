@@ -582,7 +582,7 @@ function PatternBranch({ pattern, color }) {
 }
 
 
-function Category({ category, index }) {
+function Category({ category }) {
 
     const [open, setOpen] = useState(true);
 
@@ -792,14 +792,19 @@ export default function DSAPatterns() {
 
                 <div className="categories">
 
-                    {filteredRoadmap.map(
-                        (category, index) => (
-                            <Category
-                                key={category.name}
-                                category={category}
-                                index={index}
-                            />
+                    {filteredRoadmap.length > 0 ? (
+                        filteredRoadmap.map(
+                            (category) => (
+                                <Category
+                                    key={category.name}
+                                    category={category}
+                                />
+                            )
                         )
+                    ) : (
+                        <div className="toolbar-info">
+                            No patterns match "{search}".
+                        </div>
                     )}
 
                 </div>

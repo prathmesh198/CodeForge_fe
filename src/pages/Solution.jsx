@@ -6,7 +6,7 @@ function Solution() {
 
     const data = location.state;
 
-    if (!data) {
+    if (!data || !data.problem || !data.result) {
         return (
             <div className="solution-page">
                 <h1>Solution Not Available</h1>
@@ -90,7 +90,7 @@ function Solution() {
 
                 <div>
                     <strong>
-                        {language.toUpperCase()}
+                        {String(language || "").toUpperCase()}
                     </strong>
 
                     <span>Language</span>

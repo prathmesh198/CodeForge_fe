@@ -1,21 +1,33 @@
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { Code2, Search, Bell, UserRound, LogOut } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { getStoredUser, logoutUser } from "../api";
 
 export default function Navbar() {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
-  const user = JSON.parse(localStorage.getItem("user") || "null");
+  const [user, setUser] = useState(() => getStoredUser());
+
+  useEffect(() => {
+    const syncUser = () => setUser(getStoredUser());
+    window.addEventListener("auth-change", syncUser);
+    window.addEventListener("storage", syncUser);
+    return () => {
+      window.removeEventListener("auth-change", syncUser);
+      window.removeEventListener("storage", syncUser);
+    };
+  }, []);
 
   const logout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+    logoutUser();
     navigate("/login");
   };
 
   const submitSearch = (e) => {
     e.preventDefault();
-    if (search.trim()) navigate(`/problems?search=${encodeURIComponent(search)}`);
+    if (search.trim()) {
+      navigate(`/problems?search=${encodeURIComponent(search.trim())}`);
+    }
   };
 
   return (
@@ -28,8 +40,7 @@ export default function Navbar() {
       <nav className="nav-links">
         <NavLink to="/" end>Home</NavLink>
         <NavLink to="/problems">Problems</NavLink>
-        
-        <Link to="/roadmap">Roadmap</Link>
+        <NavLink to="/roadmap">Roadmap</NavLink>
         {user && <NavLink to="/profile">Profile</NavLink>}
       </nav>
 
@@ -43,14 +54,16 @@ export default function Navbar() {
       </form>
 
       <div className="nav-actions">
-        <button className="icon-btn"><Bell size={18} /></button>
+        <button className="icon-btn" type="button" aria-label="Notifications">
+          <Bell size={18} />
+        </button>
         {user ? (
           <>
             <Link className="user-chip" to="/profile">
               <span className="avatar"><UserRound size={17} /></span>
               <span>{user.username}</span>
             </Link>
-            <button className="icon-btn" onClick={logout} title="Logout">
+            <button className="icon-btn" type="button" onClick={logout} title="Logout" aria-label="Logout">
               <LogOut size={17} />
             </button>
           </>

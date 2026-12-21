@@ -87,7 +87,7 @@
     gap: 20px;
 }
 
-.search-box {
+.roadmap-page .search-box {
     width: 480px;
     height: 44px;
 
@@ -105,17 +105,17 @@
     transition: .25s ease;
 }
 
-.search-box:focus-within {
+.roadmap-page .search-box:focus-within {
     border-color: #7046ff;
     box-shadow: 0 0 0 3px rgba(112, 70, 255, .12);
 }
 
-.search-box span {
+.roadmap-page .search-box span {
     color: #6e7d8e;
     font-size: 21px;
 }
 
-.search-box input {
+.roadmap-page .search-box input {
     flex: 1;
 
     border: none;
@@ -127,11 +127,11 @@
     font-size: 13px;
 }
 
-.search-box input::placeholder {
+.roadmap-page .search-box input::placeholder {
     color: #667687;
 }
 
-.search-box button {
+.roadmap-page .search-box button {
     border: none;
     background: transparent;
     color: #718093;
@@ -612,7 +612,7 @@
         flex-direction: column;
     }
 
-    .search-box {
+    .roadmap-page .search-box {
         width: 100%;
     }
 
